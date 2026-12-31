@@ -74,6 +74,29 @@ nav ul li a, a{
   color: white;
 }
 
+/*Desconectar es un formulario, pero se ve como los demás enlaces del menú*/
+nav ul li button{
+  display: block;
+  padding: 30px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: .9em;
+  line-height: inherit;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: white;
+}
+
+/*Enlace de las páginas de error*/
+a.volver{
+  display: inline;
+  padding: 0;
+  color: var(--colorOscuro1);
+  text-decoration: underline;
+}
+
 nav ul ul{
   display: none;
   background: var(--colorClaro2);

@@ -5,6 +5,7 @@ require_once("menu_view.php");
 <main>
     <div>
         <form action="" method="post">
+            <?php echo campo_csrf(); ?>
             <fieldset class="formularioUser">
                 <legend>Envia email</legend>
                 <label class="inp" for="nombre">
@@ -13,7 +14,7 @@ require_once("menu_view.php");
                     <span class="focus-bg"></span>
                 </label>
                 <label class="inp" for="correo">
-                    <input placeholder="" id="correo" name="correo" type="text">
+                    <input placeholder="" id="correo" name="correo" type="email">
                     <span class="lbl">Correo</span>
                     <span class="focus-bg"></span>
                 </label>
@@ -23,6 +24,6 @@ require_once("menu_view.php");
                 <input class="boton" type="submit" value="Enviar" name="enviar">
             </fieldset>
         </form>
-        <p><?php echo $mensaje; ?></p>
+        <p><?php echo e($mensaje); ?></p>
     </div>
 </main>

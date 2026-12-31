@@ -58,21 +58,23 @@ INSERT INTO `imagenes` (`id`, `nombre_imagen`, `usuario`, `fecha`, `titulo`, `lu
 CREATE TABLE `usuarios` (
   `id` int(11) NOT NULL,
   `nombre` varchar(20) NOT NULL,
-  `passwd` varchar(20) NOT NULL,
+  `passwd` varchar(255) NOT NULL,
   `telefono` int(9) NOT NULL,
-  `nacionalidad` varchar(20) NOT NULL
+  `nacionalidad` varchar(20) NOT NULL,
+  `rol` enum('usuario','admin') NOT NULL DEFAULT 'usuario'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Volcado de datos para la tabla `usuarios`
 --
 
-INSERT INTO `usuarios` (`id`, `nombre`, `passwd`, `telefono`, `nacionalidad`) VALUES
-(12, 'Alba Ruiz', '1111', 667855514, 'Portugal'),
-(10, 'ana', '1111', 655884477, 'Portugal'),
-(11, 'Jacinto', '1111', 655123556, 'Italia'),
-(3, 'Jack Sparrow', '1111', 698557745, 'EEUU'),
-(4, 'prueba', '1111', 698557745, 'EEUU');
+-- Usuarios de demostración: la contraseña de todos es 1111
+INSERT INTO `usuarios` (`id`, `nombre`, `passwd`, `telefono`, `nacionalidad`, `rol`) VALUES
+(12, 'Alba Ruiz', '$2y$12$58k/vOKeAIaND1fOnJtuLeM/YH7IWqAv.vRIhyqYXGN3o9Xnm4A5i', 667855514, 'Portugal', 'usuario'),
+(10, 'ana', '$2y$12$A4kLaMErnjFs/01bGWoP7uKqY/sZ8MySILTyL3ev3I7qAct2JXBK6', 655884477, 'Portugal', 'usuario'),
+(11, 'Jacinto', '$2y$12$HKMjLpaC0O1gUP1BD2iJfOyH38vHiPZoO2uLT39eFsOmT9xDZQARi', 655123556, 'Italia', 'usuario'),
+(3, 'Jack Sparrow', '$2y$12$qfRItCa2N8B4vOrmO8r6YuX06R8wyO0isqn4MydvqGTX2YrMhv5K.', 698557745, 'EEUU', 'usuario'),
+(4, 'prueba', '$2y$12$HgyGBbzqlLsjpfCX4bsPX.LTyExpGjKHjRLQSX2W3xt9NXhoSEKxW', 698557745, 'EEUU', 'admin');
 
 --
 -- Índices para tablas volcadas

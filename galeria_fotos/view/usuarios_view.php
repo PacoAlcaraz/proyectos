@@ -2,7 +2,7 @@
 
 require_once("menu_view.php");
 
-if (isset($_SESSION["usuario"])) {
+if (usuario_actual() !== null) {
 
     require_once("formularioUsuarios_view.php");
     if (isset($array_usuarios)) {
@@ -13,6 +13,7 @@ if (isset($_SESSION["usuario"])) {
     <main>
         <div>
             <form action="" method="post">
+                <?php echo campo_csrf(); ?>
                 <fieldset class="formularioUser">
                     <legend>Log in</legend>
                     <label class="inp" for="nombre">

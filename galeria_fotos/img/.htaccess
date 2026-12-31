@@ -1,0 +1,5 @@
+# En esta carpeta escriben los usuarios: solo se sirven imágenes jpg
+Require all denied
+<FilesMatch "(?i)^[^.]+\.jpe?g$">
+    Require all granted
+</FilesMatch>
