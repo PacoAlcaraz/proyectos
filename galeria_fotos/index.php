@@ -1,5 +1,13 @@
+<?php
+require_once("seguridad.php");
+//El controlador se ejecuta antes de enviar el HTML para poder usar cabeceras y cookies
+ob_start();
+iniciar_sesion();
+require_once("controller/front_crontroller.php");
+$contenido = ob_get_clean();
+?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -16,9 +24,7 @@
 </head>
 <body>
     <div class="container">
-        <?php 
-        require_once("controller/front_crontroller.php");
-        ?>
+        <?php echo $contenido; ?>
     </div>
 </body>
 </html>

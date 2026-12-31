@@ -15,7 +15,7 @@ if(ENVIAR!=null){
         const TELEFONO= document.getElementById("telefono");
         const PASSWD= document.getElementById("passwd");
 
-        let regEx_telefono= /[6-7]{1}\d{8}/;
+        let regEx_telefono= /^[67]\d{8}$/;
         let regEx_passwd= /^(?=\w*\d)(?=\w*[A-Z])(?=\w*[a-z])\S{6,}$/;
         
         if(!comprobarCampo(regEx_telefono, TELEFONO.value)){

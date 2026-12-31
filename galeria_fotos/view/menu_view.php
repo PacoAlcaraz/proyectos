@@ -1,5 +1,5 @@
 <?php
-if (isset($_SESSION["usuario"])) {
+if (usuario_actual() !== null) {
 ?>
     <header>
         <nav>
@@ -7,11 +7,18 @@ if (isset($_SESSION["usuario"])) {
             <ul>
                 <li><a href="#">Configuracion</a>
                     <ul>
+                        <?php if (es_admin()) { ?>
                         <li><a href="index.php?controlador=usuarios">Usuarios</a></li>
-                        <li><a href="index.php?controlador=galeria&action=imagenes">Imagenes</a></li>
+                        <?php } ?>
+                        <li><a href="index.php?controlador=galeria&amp;action=imagenes">Imagenes</a></li>
                     </ul>
                 </li>
-                <li><a href="index.php?controlador=galeria&action=desconexion">Desconectar</a></li>
+                <li>
+                    <form action="index.php?controlador=galeria&amp;action=desconexion" method="POST">
+                        <?php echo campo_csrf(); ?>
+                        <button type="submit">Desconectar</button>
+                    </form>
+                </li>
             </ul>
         </nav>
     </header>

@@ -1,6 +1,7 @@
 <main>
     <div>
         <form action="" method="POST" enctype="multipart/form-data">
+            <?php echo campo_csrf(); ?>
             <fieldset class="formularioUser">
                 <legend>Nueva Fotografía</legend>
                 <label class="inp" for="titulo">
@@ -13,7 +14,7 @@
                     <span class="lbl">Lugar</span>
                     <span class="focus-bg"></span>
                 </label>
-                <input type="file" name="archivo"  id="archivo">
+                <input type="file" name="archivo"  id="archivo" accept="image/jpeg" required>
                 <input class="boton" type="submit" value="Enviar" name="subir">
             </fieldset>
         </form>

@@ -1,0 +1,7 @@
+# No mostrar el contenido de las carpetas
+Options -Indexes
+
+# El volcado de la base de datos no debe poder descargarse
+<FilesMatch "(?i)\.sql$">
+    Require all denied
+</FilesMatch>
